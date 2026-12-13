@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhakti Salvi | Portfolio</title>
+  <meta name="description" content="Bhakti Salvi's portfolio featuring Android development, web design and UI/UX projects.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0d0e12;
+      color: #f5f5f5;
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      padding: 25px 0;
+      border-bottom: 1px solid #252630;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .logo span {
+      color: #b69aff;
+    }
+
+    nav a {
+      color: #aaa;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #b69aff;
+    }
+
+    .hero {
+      padding: 95px 0 75px;
+    }
+
+    .eyebrow {
+      color: #b69aff;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(42px, 7vw, 72px);
+      line-height: 1.12;
+      margin-bottom: 24px;
+    }
+
+    h1 span, h2 span {
+      color: #b69aff;
+    }
+
+    .hero p.description {
+      max-width: 600px;
+      color: #aaa;
+      font-size: 16px;
+    }
+
+    .section {
+      padding: 55px 0 90px;
+    }
+
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .section-description {
+      color: #999;
+      margin-bottom: 35px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      display: block;
+      background: #171820;
+      border: 1px solid #292a35;
+      border-radius: 16px;
+      padding: 30px;
+      color: white;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: #b69aff;
+      background: #1c1d28;
+    }
+
+    .project-number {
+      color: #b69aff;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .project-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 23px;
+      margin: 18px 0 8px;
+    }
+
+    .project-card p {
+      color: #aaa;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .project-type {
+      color: #b69aff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .project-link {
+      display: block;
+      margin-top: 18px;
+      font-size: 14px;
+      color: #eee;
+    }
+
+    .resume-card {
+      background: #191923;
+      border: 1px solid #393044;
+      padding: 30px;
+      border-radius: 16px;
+      margin-top: 22px;
+    }
+
+    .resume-card h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .resume-card p {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .resume-card a {
+      display: inline-block;
+      margin-top: 16px;
+      color: #b69aff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      border-top: 1px solid #252630;
+      color: #888;
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      nav {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      nav a {
+        margin-left: 0;
+        margin-right: 15px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 65px 0 45px;
+      }
+
+      h2 {
+        font-size: 29px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Bhakti<span>.</span></div>
+        <div>
+          <a href="#home">Home</a>
+          <a href="#projects">Projects</a>
+          <a href="#resume">Resume</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
+
+      <h1>Hi, I'm Bhakti.<br>
+        <span>Creative & Curious.</span>
+      </h1>
+
+      <p class="description">
+        A Computer Science graduate interested in technology,
+        web development and UI/UX design. Explore my projects
+        and creative work.
+      </p>
+    </section>
+
+    <section class="section container" id="projects">
+      <p class="eyebrow">MY WORK / 01</p>
+      <h2>Selected <span>Projects.</span></h2>
+
+      <p class="section-description">
+        A collection of my development and UI/UX design projects.
+      </p>
+
+      <div class="project-grid">
+
+        <a class="project-card"
+           href="./All-in-One-Clock-Portfolio/index.html">
+          <span class="project-number">01 / DEVELOPMENT</span>
+          <h3>All In One Clock</h3>
+          <p>An Android application combining Alarm, World Clock,
+             Stopwatch, Calendar and Reminder.</p>
+          <span class="project-type">ANDROID APPLICATION · JAVA</span>
+          <span class="project-link">Explore Project ↗</span>
+        </a>
+
+        <a class="project-card"
+           href="./FashionSense/index.html">
+          <span class="project-number">02 / DEVELOPMENT</span>
+          <h3>Fashion Sense – Website</h3>
+          <p>A fashion website project featuring product categories
+             and an online shopping experience.</p>
+          <span class="project-type">WEB DEVELOPMENT</span>
+          <span class="project-link">Explore Project ↗</span>
+        </a>
+
+        
+<a class="project-card"
+   href="https://www.behance.net/gallery/250940369/Fashion-Sense-UIUX-Design"
+   target="_blank" rel="noopener noreferrer">
+
+  <span class="project-number">03 / DESIGN</span>
+  <h3>Fashion Sense – UI/UX</h3>
+  <p>A user interface design project focused on fashion,
+     visual presentation and user experience.</p>
+  <span class="project-type">UI/UX DESIGN</span>
+  <span class="project-link">View Design ↗</span>
+</a>
+
+
+        
+<a class="project-card"
+   href="https://www.behance.net/gallery/259820393/Dramora-UIUX-Design"
+   target="_blank" rel="noopener noreferrer">
+
+  <span class="project-number">04 / DESIGN</span>
+  <h3>Dramora – UI/UX</h3>
+  <p>A drama application interface concept designed
+     with a focus on content discovery and visual experience.</p>
+  <span class="project-type">UI/UX DESIGN</span>
+  <span class="project-link">View Design ↗</span>
+</a>
+
+      </div>
+    </section>
+
+    <section class="section container" id="resume">
+      <p class="eyebrow">MY BACKGROUND / 02</p>
+      <h2>My <span>Resume.</span></h2>
+
+      <div class="resume-card">
+        <h3>Bhakti Salvi – Portfolio PDF</h3>
+        <p>Explore my professional profile, education,
+           skills and project experience.</p>
+
+        <a href="./Bhakti Salvi Portfolio.pdf"
+           target="_blank">View Portfolio PDF ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Designed & developed by Bhakti Salvi</p>
+    <p>© 2026 All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>

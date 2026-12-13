@@ -1,1 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Fashion Sense</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-page">
 
+    <div class="bg-olive-wave" aria-hidden="true"></div>
+
+    <header class="main-header">
+        <div class="logo">FASHION SENSE</div>
+    </header>
+
+    <main class="page-container">
+        <section class="content-left">
+            <div class="editorial-figures" aria-hidden="true">
+                <!-- Figure 1: Terracotta Dress -->
+                <svg class="fashion-figure fig-1" viewBox="0 0 170 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="86" cy="54" rx="12" ry="17" fill="#D5A68A" stroke="#1A1918" stroke-width="2"/>
+                    <path d="M74 49C76 34 98 34 98 51C94 44 80 44 74 49Z" fill="#1E1815" stroke="#1A1918" stroke-width="1.8"/>
+                    <circle cx="73" cy="57" r="3.8" stroke="#B68B4C" stroke-width="1.5"/>
+                    <circle cx="99" cy="57" r="3.8" stroke="#B68B4C" stroke-width="1.5"/>
+                    <path d="M81 70V83H91V70" fill="#D5A68A" stroke="#1A1918" stroke-width="1.8"/>
+                    <path d="M78 83L68 128L106 128L95 83Z" fill="#B86B4B" stroke="#1A1918" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M74 86L56 150L50 188" stroke="#D5A68A" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M74 86L56 150L50 188" stroke="#1A1918" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M98 86L116 148L128 192" stroke="#D5A68A" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M98 86L116 148L128 192" stroke="#1A1918" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M68 128C62 184 46 238 28 276C64 280 100 272 136 256C118 212 112 166 106 128Z" fill="#C47452" stroke="#1A1918" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M76 278L70 384" stroke="#D5A68A" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M76 278L70 384" stroke="#1A1918" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M100 272L108 386" stroke="#D5A68A" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M100 272L108 386" stroke="#1A1918" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M70 384L58 398H74L72 384Z" fill="#8B452B" stroke="#1A1918" stroke-width="1.8"/>
+                    <path d="M108 386L112 400H126L110 386Z" fill="#8B452B" stroke="#1A1918" stroke-width="1.8"/>
+                </svg>
+
+                <!-- Figure 2: Olive Suit -->
+                <svg class="fashion-figure fig-2" viewBox="0 0 180 430" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="90" cy="48" rx="13" ry="18" fill="#9E6B52" stroke="#1A1918" stroke-width="2"/>
+                    <path d="M77 43C78 26 104 26 104 45C98 37 83 37 77 43Z" fill="#1E1916" stroke="#1A1918" stroke-width="1.8"/>
+                    <circle cx="76" cy="52" r="4" stroke="#C89D54" stroke-width="1.5"/>
+                    <circle cx="104" cy="52" r="4" stroke="#C89D54" stroke-width="1.5"/>
+                    <path d="M85 66V79H95V66" fill="#9E6B52" stroke="#1A1918" stroke-width="1.8"/>
+                    <path d="M82 79H98L96 112L90 102L84 112Z" fill="#E3B699" stroke="#1A1918" stroke-width="1.8"/>
+                    <path d="M82 79L58 92L52 194L76 196L82 132L90 144L98 132L104 196L128 194L122 92L98 79L90 103Z" fill="#7D8365" stroke="#1A1918" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M60 194L54 236" stroke="#9E6B52" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M60 194L54 236" stroke="#1A1918" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M60 194L80 196L76 388L52 386Z" fill="#6F7558" stroke="#1A1918" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M102 196L122 194L128 388L104 388Z" fill="#6F7558" stroke="#1A1918" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M54 386L46 400H70L68 386Z" fill="#7C432B" stroke="#1A1918" stroke-width="1.8"/>
+                    <path d="M106 388L104 402H128L124 388Z" fill="#7C432B" stroke="#1A1918" stroke-width="1.8"/>
+                </svg>
+
+                <!-- Figure 3: Mustard Ochre Suit -->
+                <svg class="fashion-figure fig-3" viewBox="0 0 175 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="88" cy="64" rx="12" ry="17" fill="#5A3828" stroke="#1A1918" stroke-width="2"/>
+                    <path d="M76 59C77 44 101 44 101 61C95 53 81 53 76 59Z" fill="#181412" stroke="#1A1918" stroke-width="1.8"/>
+                    <circle cx="75" cy="67" r="3.8" stroke="#D4AF6A" stroke-width="1.5"/>
+                    <circle cx="101" cy="67" r="3.8" stroke="#D4AF6A" stroke-width="1.5"/>
+                    <path d="M83 81V93H93V81" fill="#5A3828" stroke="#1A1918" stroke-width="1.8"/>
+                    <path d="M80 93H96L94 122L88 112L82 122Z" fill="#F2ECE1" stroke="#1A1918" stroke-width="1.8"/>
+                    <path d="M80 93L56 107L50 200L74 202L80 140L88 152L96 140L102 202L126 200L120 107L96 93L88 113Z" fill="#C99838" stroke="#1A1918" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M56 200L50 240" stroke="#5A3828" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M56 200L50 240" stroke="#1A1918" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M58 201L78 202L70 376L42 374Z" fill="#BA8B30" stroke="#1A1918" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M98 202L118 201L128 378L100 378Z" fill="#BA8B30" stroke="#1A1918" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M44 374L36 388H62L60 374Z" fill="#7D442B" stroke="#1A1918" stroke-width="1.8"/>
+                    <path d="M102 378L100 392H126L122 378Z" fill="#7D442B" stroke="#1A1918" stroke-width="1.8"/>
+                </svg>
+            </div>
+
+            <div class="about-us-card">
+                <div class="about-img" aria-hidden="true">
+                    <svg class="about-model-svg" viewBox="0 0 110 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="106" height="128" rx="18" fill="#E6E0D5" stroke="#C5BDB0" stroke-width="1.5"/>
+                        <ellipse cx="55" cy="31" rx="8.5" ry="11.5" fill="#C68B6B" stroke="#1A1918" stroke-width="1.8"/>
+                        <path d="M46.5 27.5C47.5 18 63.5 18 63.5 29C59.5 24 50.5 24 46.5 27.5Z" fill="#1E1815" stroke="#1A1918" stroke-width="1.5"/>
+                        <path d="M51.5 42V50H58.5V42" fill="#C68B6B" stroke="#1A1918" stroke-width="1.6"/>
+                        <path d="M48.5 50L37 59L33 96L46 97L50 67L55 74L60 67L64 97L77 96L73 59L61.5 50L55 62Z" fill="#536042" stroke="#1A1918" stroke-width="1.8" stroke-linejoin="round"/>
+                        <path d="M38 96L34 114" stroke="#C68B6B" stroke-width="4.2" stroke-linecap="round"/>
+                        <path d="M38 96L34 114" stroke="#1A1918" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M41 97L53 98L50 124H37Z" fill="#445036" stroke="#1A1918" stroke-width="1.7" stroke-linejoin="round"/>
+                        <path d="M57 98L69 97L73 124H60Z" fill="#445036" stroke="#1A1918" stroke-width="1.7" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="about-info">
+                    <h3>About us</h3>
+                    <p>Shop new clothing at the best brands and reach new heights with your fashion style.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-right">
+            <div class="auth-box">
+                <h3 id="authTitle">Login to your account</h3>
+                <form id="loginForm" autocomplete="off">
+                    <div class="input-wrap" id="usernameWrap" style="display: none;">
+                        <label>Full Name</label>
+                        <input type="text" id="username" placeholder="Enter your name" autocomplete="new-password">
+                    </div>
+
+                    <div class="input-wrap" id="dobWrap" style="display: none;">
+                        <label>Birthdate</label>
+                        <input type="date" id="birthdate">
+                    </div>
+
+                    <div class="input-wrap">
+                        <label>Email Address</label>
+                        <input type="email" id="email" placeholder="Email Address" required autocomplete="new-email">
+                    </div>
+                    
+                    <div class="input-wrap">
+                        <label>Password</label>
+                        <input type="password" id="password" placeholder="••••••••" required autocomplete="new-password">
+                    </div>
+
+                    <div class="input-wrap" id="confirmPasswordWrap" style="display: none;">
+                        <label>Confirm Password</label>
+                        <input type="password" id="confirmPassword" placeholder="••••••••" autocomplete="new-password">
+                    </div>
+
+                    <div class="form-footer" id="rememberMeWrap">
+                        <label><input type="checkbox"> Remember me</label>
+                        <a href="#">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" id="authBtn">Login</button>
+                </form>
+
+                <p id="formStatus" style="margin-top: 15px; font-size: 13px; text-align: center; font-weight: bold;"></p>
+                
+                <p style="text-align: center; font-size: 13px; margin-top: 20px;">
+                    <span id="toggleText">Don't have an account?</span> 
+                    <a href="javascript:void(0)" id="toggleAuth">Create account</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+<script type="module">
+    // 1. Import Firebase functions
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+    // 2. Your Firebase Configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyDmqGtlUNAf4NU754tEvFfZ-ihicGcfwEw",
+        authDomain: "fashion-sense-backend.firebaseapp.com",
+        projectId: "fashion-sense-backend",
+        storageBucket: "fashion-sense-backend.firebasestorage.app",
+        messagingSenderId: "916322734839",
+        appId: "1:916322734839:web:f2fc772024343977fc39f2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    let isLoginMode = true;
+
+    // 3. Grab UI elements for toggling
+    const toggleLink = document.getElementById('toggleAuth');
+    const authTitle = document.getElementById('authTitle');
+    const authBtn = document.getElementById('authBtn');
+    const toggleText = document.getElementById('toggleText');
+    const usernameWrap = document.getElementById('usernameWrap');
+    const dobWrap = document.getElementById('dobWrap'); // Grab dobWrap
+    const confirmPasswordWrap = document.getElementById('confirmPasswordWrap');
+    const rememberMeWrap = document.getElementById('rememberMeWrap');
+
+    // 4. The Toggle Function (Switches between Login and Sign Up)
+    toggleLink.addEventListener('click', () => {
+        isLoginMode = !isLoginMode;
+        
+        authTitle.innerText = isLoginMode ? "Login to your account" : "Create your account";
+        authBtn.innerText = isLoginMode ? "Login" : "Sign Up";
+        toggleText.innerText = isLoginMode ? "Don't have an account?" : "Already have an account?";
+        toggleLink.innerText = isLoginMode ? "Create account" : "Login here";
+        
+        usernameWrap.style.display = isLoginMode ? "none" : "block";
+        dobWrap.style.display = isLoginMode ? "none" : "block"; // Toggle birthdate visibility
+        confirmPasswordWrap.style.display = isLoginMode ? "none" : "block";
+        rememberMeWrap.style.display = isLoginMode ? "flex" : "none";
+    });
+
+    // 5. The Main Submit Function
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const status = document.getElementById('formStatus');
+
+        status.style.color = "#536042";
+        status.innerText = isLoginMode ? "Authenticating..." : "Creating account...";
+
+        try {
+            if (isLoginMode) {
+                // RUN LOGIN
+                await signInWithEmailAndPassword(auth, email, password);
+                status.style.color = "#3F4B31";
+                status.innerText = "Success! Redirecting...";
+                
+                setTimeout(() => {
+                    window.location.href = (email === "admin@fashionsense.com") ? "dashboard.html" : "user-dashboard.html";
+                }, 800);
+            } else {
+                // RUN SIGNUP
+                const dob = document.getElementById('birthdate').value; // Get DOB value
+                const confirmPass = document.getElementById('confirmPassword').value;
+
+                if (!dob) throw new Error("Please select your birthdate.");
+                if (password !== confirmPass) throw new Error("Passwords do not match!");
+                
+                await createUserWithEmailAndPassword(auth, email, password);
+                status.style.color = "#3F4B31";
+                status.innerText = "Account created! Logging in...";
+                
+                setTimeout(() => { window.location.href = "user-dashboard.html"; }, 1200);
+            }
+        } catch (error) {
+            status.style.color = "#8C2D2B";
+            status.innerText = error.message;
+        }
+    });
+</script>
+</body>
+</html>

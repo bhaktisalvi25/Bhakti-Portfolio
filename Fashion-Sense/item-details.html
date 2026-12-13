@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Details - Fashion Sense</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #536042;
+            --primary-deep: #3F4B31;
+            --bg: #D8D1C5;
+            --surface: #E6E0D5;
+            --white: #F5F2EB;
+            --text: #1A1918;
+            --muted: #5C574F;
+            --border: #C5BDB0;
+            --heart: #8C2D2B;
+            --terracotta: #C97A57;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .back-nav {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+        }
+        .btn-circle {
+            width: 45px;
+            height: 45px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text);
+            box-shadow: 0 4px 12px rgba(26, 25, 24, 0.1);
+            transition: background 0.2s, transform 0.2s;
+        }
+        .btn-circle:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        .details-wrapper {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* LEFT IMAGE AREA */
+        .image-section {
+            pointer-events: none;
+            flex: 1.2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--surface);
+            padding: 40px;
+        }
+        .main-img-card {
+            max-width: 95%;
+            max-height: 85vh;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(26, 25, 24, 0.14);
+            object-fit: contain;
+        }
+
+        /* RIGHT PANEL */
+        .info-section {
+            flex: 0.8;
+            background: var(--bg);
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--border);
+            position: relative;
+            z-index: 5;
+        }
+        .badge {
+            background: rgba(83, 96, 66, 0.16);
+            color: var(--primary-deep);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            margin-bottom: 20px;
+            width: fit-content;
+            border: 1px solid rgba(83, 96, 66, 0.25);
+        }
+        h1 {
+            font-size: 32px;
+            margin: 0 0 10px 0;
+            font-weight: 800;
+            color: var(--text);
+        }
+        .description {
+            font-size: 16px;
+            color: var(--muted);
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* ACTIONS GRID */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .btn-action {
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--surface);
+            text-decoration: none;
+            color: var(--text);
+            transition: 0.25s;
+        }
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(26, 25, 24, 0.1);
+        }
+        
+        .btn-like.active {
+            color: var(--heart);
+            border-color: var(--heart);
+            background: rgba(140, 45, 43, 0.08);
+        }
+        .btn-save {
+            background: var(--terracotta);
+            color: var(--white);
+            border: none;
+        }
+        .btn-save:hover {
+            background: #B56846;
+        }
+        .btn-share {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            grid-column: span 2;
+            margin-top: 5px;
+        }
+        .btn-share:hover {
+            background: var(--primary-deep);
+        }
+
+        .tips-card {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            margin-top: auto;
+        }
+        .tips-card h3 {
+            margin: 0 0 8px 0;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tips-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="back-nav">
+        <a href="user-dashboard.html" class="btn-circle"><i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+
+    <div class="details-wrapper">
+        <div class="image-section">
+            <img src="" id="detailImg" class="main-img-card" alt="Style Inspiration">
+        </div>
+
+        <div class="info-section">
+            <div class="badge">FASHION AI SELECTION</div>
+            <h1 id="detailTitle">Loading...</h1>
+            <p id="detailDesc" class="description">Fetching style details...</p>
+
+            <div class="actions-grid">
+                <button class="btn-action btn-like" id="likeBtn">
+                    <i class="fa-solid fa-heart"></i> Like
+                </button>
+                
+                <button class="btn-action btn-save" id="saveBtn">
+                    <i class="fa-solid fa-bookmark"></i> Save
+                </button>
+
+                <a href="#" id="downloadLink" class="btn-action btn-download">
+                    <i class="fa-solid fa-download"></i> Download
+                </a>
+
+                <button class="btn-action btn-share" id="shareBtn">
+                    <i class="fa-solid fa-share-nodes"></i> Share with Friends
+                </button>
+            </div>
+
+            <div class="tips-card">
+                <h3><i class="fa-solid fa-lightbulb" style="color: #B8860B;"></i> Stylist Tip</h3>
+                <p>Confidence is your best accessory. Pair this look with a smile to truly stand out!</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="item-details.js"></script>
+</body>
+</html>

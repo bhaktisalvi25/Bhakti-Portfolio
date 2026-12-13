@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings - Fashion Sense</title>
+    <link rel="stylesheet" href="user-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Specific overrides for Settings Page layout */
+        .settings-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .settings-main-wrapper {
+            margin-left: 80px; 
+            padding: 40px;
+            width: calc(100% - 80px);
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 50px;
+            background: #fff;
+        }
+
+        /* Inner Navigation */
+        .inner-settings-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .settings-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            color: #555;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .settings-menu-item:hover, .settings-menu-item.active {
+            background: #fef0f1;
+            color: #e60023;
+        }
+
+        /* Compact Form Styling */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            max-width: 700px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .small-input-box {
+            background: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .small-input-box input, .small-input-box select {
+            width: 100%;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .appearance-box {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .user-profile-circle {
+            width: 80px;
+            height: 80px;
+            background: #efefef;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+            flex-shrink: 0;
+        }
+
+        .user-profile-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .settings-section {
+            display: none;
+        }
+        .settings-section.active {
+            display: block;
+        }
+
+        .danger-zone {
+            margin-top: 50px;
+            padding: 20px;
+            border: 1px solid #ffcfcf;
+            background: #fff8f8;
+            border-radius: 15px;
+            max-width: 700px;
+        }
+    </style>
+</head>
+<body class="settings-page">
+
+    <nav class="side-menu">
+       <div class="nav-links">
+    <a href="user-dashboard.html" title="Home"><i class="fa-solid fa-house"></i></a>
+    <a href="explore.html" title="Explore"><i class="fa-solid fa-compass"></i></a>
+    <a href="ai-stylist.html" title="AI Suggestions"><i class="fa-solid fa-wand-magic-sparkles"></i></a>
+    <a href="#" title="Liked"><i class="fa-solid fa-heart"></i></a>
+    <a href="#" title="Saved"><i class="fa-solid fa-bookmark"></i></a>
+</div>
+        <div class="sidebar-bottom">
+            <a href="settings.html" class="active" title="Settings"><i class="fa-solid fa-gear"></i></a>
+            <a href="#" id="logoutBtn" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a>
+        </div>
+    </nav>
+
+    <main class="settings-main-wrapper">
+        
+        <div style="grid-column: 1 / -1; margin-bottom: 20px;">
+            <h1 style="margin:0; font-size: 28px;">Settings</h1>
+            <p style="color:#777;">Manage your profile and fashion preferences</p>
+        </div>
+
+        <aside class="inner-settings-nav">
+            <button class="settings-menu-item active" onclick="showSection('profile')">
+                <i class="fa-solid fa-user"></i> Profile
+            </button>
+            <button class="settings-menu-item" onclick="showSection('personalization')">
+                <i class="fa-solid fa-shirt"></i> Style & Personalization Info
+            </button>
+            <button class="settings-menu-item" onclick="showSection('account')">
+                <i class="fa-solid fa-shield-halved"></i> Account & Security
+            </button>
+            
+            <div class="appearance-box">
+                <p style="font-weight:bold; font-size:12px; color:#999; margin-bottom:10px; text-transform: uppercase;">Appearance</p>
+                <button id="themeToggle" class="hero-btn" style="width:100%; padding:10px; justify-content: center;">
+                    <i class="fa-solid fa-moon"></i> Toggle Mode
+                </button>
+            </div>
+        </aside>
+
+        <section class="settings-form-area">
+            
+            <div id="profile" class="settings-section active">
+                <h3 style="margin-bottom: 20px;">Basic Info</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <div class="small-input-box"><input type="text" id="userNameInput" placeholder="First Name"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Surname</label>
+                        <div class="small-input-box"><input type="text" id="userSurnameInput" placeholder="Surname"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <div class="small-input-box">
+                            <select id="userGenderInput">
+                                <option value="" disabled selected>Select</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="non-binary">Non-binary</option>
+                                <option value="prefer-not-to-say">Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Birthdate</label>
+                        <div class="small-input-box"><input type="date" id="userBirthdateInput"></div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Email Address</label>
+                        <div class="small-input-box"><input type="email" id="userEmailInput" placeholder="email@example.com"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone No.</label>
+                        <div class="small-input-box"><input type="tel" id="userPhoneInput" placeholder="+1 234 567 890"></div>
+                    </div>
+                </div>
+                
+                <h3 style="margin: 40px 0 20px 0;">Profile Picture</h3>
+                <div style="display:flex; align-items:center; gap:20px;">
+                    <div class="user-profile-circle" id="settingsProfilePic">
+                        <span id="initials">B</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <input type="file" id="avatarUpload" style="display:none;" accept="image/*">
+                        <button class="hero-btn" style="padding: 8px 20px;" onclick="document.getElementById('avatarUpload').click()">Upload New</button>
+                    </div>
+                </div>
+                <button id="saveProfileBtn" class="hero-btn" style="margin-top: 40px; background: #000; width: 180px; justify-content: center;">
+                    <i class="fa-solid fa-check"></i> Save Changes
+                </button>
+            </div>
+
+            <div id="personalization" class="settings-section">
+                <h3 style="margin-bottom: 20px;">Style & Personalization</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <div class="small-input-box">
+                            <select id="styleGenderInput">
+                                <option value="" disabled selected>Select</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="non-binary">Non-binary</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Body Type</label>
+                        <div class="small-input-box">
+                            <select id="bodyType">
+                                <option value="" disabled selected>Select Shape</option>
+                                <option value="triangle">Triangle Body Shape</option>
+                                <option value="inverted-triangle">Inverted Triangle Body Shape</option>
+                                <option value="rectangle">Rectangle Body Shape</option>
+                                <option value="hourglass">Hourglass Body Shape</option>
+                                <option value="diamond">Diamond Body Shape</option>
+                                <option value="rounded">Rounded Body Shape</option>
+                                <option value="trapezoid">Trapezoid Body Shape</option>
+                                <option value="oval">Oval Body Shape</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Height (ft/in)</label>
+                        <div style="display: flex; gap: 10px;">
+                            <div class="small-input-box" style="flex: 1;"><input type="number" id="heightFt" placeholder="Ft"></div>
+                            <div class="small-input-box" style="flex: 1;"><input type="number" id="heightIn" placeholder="In"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="saveStyleBtn" class="hero-btn" style="margin-top: 40px; background: #000; width: 180px; justify-content: center;">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Save Style
+                </button>
+            </div>
+
+            <div id="account" class="settings-section">
+                <h3 style="margin-bottom: 20px;">Account & Security</h3>
+                <div class="form-grid">
+                    <div class="form-group"><label>New Email</label><div class="small-input-box"><input type="email" placeholder="email@new.com"></div></div>
+                    <div class="form-group"><label>New Phone</label><div class="small-input-box"><input type="tel" placeholder="+1 000 000 000"></div></div>
+                    <div class="form-group"><label>Username</label><div class="small-input-box"><input type="text" placeholder="NewUsername123"></div></div>
+                    <div class="form-group"><label>New Password</label><div class="small-input-box"><input type="password" placeholder="••••••••"></div></div>
+                </div>
+                <button class="hero-btn" style="margin-top: 20px; background: #444; width: 180px; justify-content: center;">Reset Password</button>
+
+                <div class="danger-zone">
+                    <h4 style="margin: 0 0 10px 0; color: #e60023;">Danger Zone</h4>
+                    <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Deleting your account is permanent.</p>
+                    <button id="deleteAccountBtn" class="hero-btn" style="background: #e60023; color: #fff; width: 160px; justify-content: center;">Delete Account</button>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        // TAB SWITCHING
+        function showSection(sectionId) {
+            document.querySelectorAll('.settings-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.settings-menu-item').forEach(item => item.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // FEEDBACK HELPER
+        function feedback(btn, msg) {
+            const original = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${msg}`;
+            btn.style.background = "#28a745";
+            setTimeout(() => { btn.innerHTML = original; btn.style.background = "#000"; }, 2000);
+        }
+
+        // SAVE PROFILE
+        document.getElementById('saveProfileBtn').addEventListener('click', function() {
+            const profile = {
+                firstName: document.getElementById('userNameInput').value,
+                surname: document.getElementById('userSurnameInput').value,
+                gender: document.getElementById('userGenderInput').value,
+                email: document.getElementById('userEmailInput').value,
+                birthdate: document.getElementById('userBirthdateInput').value,
+                phone: document.getElementById('userPhoneInput').value
+            };
+            localStorage.setItem('userName', profile.firstName);
+            localStorage.setItem('userFullProfile', JSON.stringify(profile));
+            
+            // Sync gender to the other tab
+            document.getElementById('styleGenderInput').value = profile.gender;
+            
+            feedback(this, "Saved!");
+        });
+
+        // SAVE STYLE
+        document.getElementById('saveStyleBtn').addEventListener('click', function() {
+            const style = {
+                gender: document.getElementById('styleGenderInput').value,
+                hFt: document.getElementById('heightFt').value,
+                hIn: document.getElementById('heightIn').value,
+                body: document.getElementById('bodyType').value
+            };
+            localStorage.setItem('userStyleProfile', JSON.stringify(style));
+            feedback(this, "Style Saved!");
+        });
+
+        // LOAD DATA
+        window.addEventListener('DOMContentLoaded', () => {
+            const p = JSON.parse(localStorage.getItem('userFullProfile') || '{}');
+            document.getElementById('userNameInput').value = p.firstName || '';
+            document.getElementById('userSurnameInput').value = p.surname || '';
+            document.getElementById('userGenderInput').value = p.gender || '';
+            document.getElementById('userEmailInput').value = p.email || '';
+            document.getElementById('userBirthdateInput').value = p.birthdate || '';
+            document.getElementById('userPhoneInput').value = p.phone || '';
+
+            const s = JSON.parse(localStorage.getItem('userStyleProfile') || '{}');
+            document.getElementById('styleGenderInput').value = s.gender || p.gender || ''; // fallback to profile gender
+            document.getElementById('heightFt').value = s.hFt || '';
+            document.getElementById('heightIn').value = s.hIn || '';
+            document.getElementById('bodyType').value = s.body || '';
+
+            const av = localStorage.getItem('userAvatar');
+            if(av) document.getElementById('settingsProfilePic').innerHTML = `<img src="${av}">`;
+        });
+
+        // AVATAR UPLOAD
+        document.getElementById('avatarUpload').addEventListener('change', function(e) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                localStorage.setItem('userAvatar', event.target.result);
+                document.getElementById('settingsProfilePic').innerHTML = `<img src="${event.target.result}">`;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        });
+
+        // DELETE ACCOUNT
+        document.getElementById('deleteAccountBtn').addEventListener('click', () => {
+            if(confirm("Confirm deletion? All data will be lost.")) {
+                localStorage.clear();
+                window.location.href = "index.html";
+            }
+        });
+
+        // THEME
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+        });
+    </script>
+</body>
+</html>

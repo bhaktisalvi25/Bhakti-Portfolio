@@ -1,0 +1,405 @@
+:root {
+    --bg-color: #D8D1C5;
+    --surface-color: #F5F2EB;
+    --linen-color: #E6E0D5;
+    --olive-color: #536042;
+    --olive-deep: #3F4B31;
+    --ink-color: #1A1918;
+    --muted-color: #5C574F;
+    --border-color: #C5BDB0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--ink-color);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body.login-page {
+    position: relative;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* Top-right olive organic shape matching the mockup */
+.bg-olive-wave {
+    position: fixed;
+    top: -115px;
+    right: -135px;
+    width: 470px;
+    height: 360px;
+    background: linear-gradient(155deg, #556244 0%, #3F4B31 100%);
+    border-radius: 58% 42% 62% 38% / 44% 52% 48% 56%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- FULL PAGE TICKER BACKGROUND (Admin / Other Pages) --- */
+.full-page-ticker {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    gap: 20px;
+    padding: 0 20px;
+    z-index: -1;
+    opacity: 0.25;
+}
+
+.ticker-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: scrollUp 30s linear infinite;
+}
+
+.ticker-column.reverse {
+    animation: scrollDown 35s linear infinite;
+}
+
+.ticker-column img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+@keyframes scrollUp {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+}
+
+@keyframes scrollDown {
+    0% { transform: translateY(-50%); }
+    100% { transform: translateY(0); }
+}
+
+/* --- OVERLAY COMPONENTS --- */
+.main-header {
+    padding: 32px 60px 10px 60px;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ink-color);
+}
+
+/* --- ADMIN PANEL SPECIFIC STYLES --- */
+.admin-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    padding: 20px;
+}
+
+.add-item-box {
+    background: var(--surface-color);
+    padding: 40px;
+    border-radius: 35px;
+    width: 400px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 24px 50px rgba(26, 25, 24, 0.12);
+    z-index: 10;
+}
+
+.add-item-box h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 20px;
+    text-align: center;
+    color: var(--ink-color);
+}
+
+#addItemForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#addItemForm input,
+#addItemForm select,
+#addItemForm textarea {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    outline: none;
+    font-family: inherit;
+    background: transparent;
+    color: var(--ink-color);
+}
+
+#addItemForm button {
+    width: 100%;
+    padding: 15px;
+    background: var(--olive-color);
+    color: var(--surface-color);
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    margin-top: 10px;
+    transition: background 0.25s ease;
+}
+
+#addItemForm button:hover {
+    background: var(--olive-deep);
+}
+
+#logoutBtn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--ink-color);
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+/* --- LOGIN SPECIFIC --- */
+.page-container {
+    display: flex;
+    padding: 0 60px 36px 60px;
+    gap: 36px;
+    flex: 1;
+    position: relative;
+    z-index: 10;
+    align-items: stretch;
+}
+
+.content-left {
+    flex: 1.25;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+/* Three Editorial Figures in Center-Left */
+.editorial-figures {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 20px 8px 20px;
+}
+
+.fashion-figure {
+    height: 100%;
+    max-height: 410px;
+    width: auto;
+    filter: drop-shadow(0 12px 18px rgba(26, 25, 24, 0.08));
+}
+
+.fashion-figure.fig-1 {
+    max-height: 385px;
+}
+
+.fashion-figure.fig-2 {
+    max-height: 410px;
+}
+
+.fashion-figure.fig-3 {
+    max-height: 392px;
+}
+
+/* About Us Card Structure Matching Screenshot */
+.about-us-card {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 36px;
+    display: flex;
+    flex-direction: row;
+    padding: 16px 22px;
+    gap: 18px;
+    align-items: center;
+    width: 440px;
+    max-width: 100%;
+    box-shadow: 0 14px 30px rgba(26, 25, 24, 0.08);
+    position: relative;
+    z-index: 2;
+}
+
+.about-img {
+    flex-shrink: 0;
+}
+
+.about-img img {
+    width: 82px;
+    height: 98px;
+    border-radius: 18px;
+    object-fit: cover;
+    display: block;
+}
+
+.about-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+}
+
+.about-info h3 {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink-color);
+    line-height: 1.2;
+}
+
+.about-info p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--muted-color);
+}
+
+.content-right {
+    flex: 0.9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-box {
+    background: var(--surface-color);
+    padding: 38px 40px;
+    border-radius: 32px;
+    width: 390px;
+    max-width: 100%;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 24px 55px rgba(26, 25, 24, 0.14);
+}
+
+.auth-box h3 {
+    margin: 0 0 24px 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink-color);
+}
+
+.input-wrap {
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border-color);
+    transition: border-color 0.2s ease;
+}
+
+.input-wrap:focus-within {
+    border-bottom-color: var(--olive-color);
+}
+
+.input-wrap label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted-color);
+    letter-spacing: 0.3px;
+}
+
+.input-wrap input {
+    width: 100%;
+    border: none;
+    padding: 10px 0;
+    outline: none;
+    background: transparent;
+    color: var(--ink-color);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    color: var(--muted-color);
+    margin-bottom: 18px;
+}
+
+.form-footer label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.form-footer a {
+    color: var(--olive-deep);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.form-footer a:hover {
+    text-decoration: underline;
+}
+
+#authBtn {
+    width: 100%;
+    padding: 15px;
+    background: var(--olive-color);
+    color: var(--surface-color);
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14.5px;
+    margin-top: 6px;
+    transition: background 0.25s ease, transform 0.15s ease;
+}
+
+#authBtn:hover {
+    background: var(--olive-deep);
+    transform: translateY(-1px);
+}
+
+#toggleAuth {
+    color: var(--olive-deep) !important;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+#toggleAuth:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+    body.login-page {
+        overflow: auto;
+        height: auto;
+    }
+    .page-container {
+        flex-direction: column;
+        padding: 10px 24px 36px 24px;
+    }
+    .main-header {
+        padding: 24px 24px 8px 24px;
+    }
+    .editorial-figures {
+        max-height: 280px;
+        margin-bottom: 16px;
+    }
+    .about-us-card {
+        width: 100%;
+    }
+}
